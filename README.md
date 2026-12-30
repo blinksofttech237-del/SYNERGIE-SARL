@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SYNERGIE SARL — Plateforme digitale
 
-## Getting Started
+Site public et back-office d’administration pour **SYNERGIE SARL**, supermarché
+généraliste et boulangerie intégrée à **Dschang, Ouest du Cameroun**.
 
-First, run the development server:
+> Priorité v1 : attirer les clients vers le point de vente et faciliter les contacts
+> (WhatsApp, téléphone, adresse, horaires). Pas de panier ni de paiement en ligne au
+> lancement.
+
+## Stack
+
+- Next.js 16 (App Router), React 19, TypeScript strict
+- Tailwind 4, shadcn/ui-like composants, Lucide React
+- Zod (validation)
+- Supabase (PostgreSQL, Auth, Storage, RLS) — préparé, mode démo si non configuré
+- Vitest (unitaires/intégration), Playwright (E2E)
+- Hébergement cible : Vercel · Versioning : GitHub
+
+## Démarrage rapide
 
 ```bash
+# 1. Installer les dépendances
+npm install
+
+# 2. Copier les variables d’environnement
+cp .env.example .env.local
+# Éditez .env.local avec vos vraies valeurs (aucun secret à inventer)
+
+# 3. Lancer en développement
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# 4. Ouvrir http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Commande | Description |
+|----------|-------------|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run start` | Serveur de production |
+| `npm run lint` | Lint ESLint |
+| `npx tsc --noEmit` | Vérification TypeScript |
+| `npm run test` | Tests unitaires (Vitest) |
+| `npx playwright test` | Tests E2E (Playwright) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure principale
 
-## Learn More
+```
+src/
+  app/              # Routes Next.js App Router (pages publiques + admin)
+  components/       # Composants UI réutilisables (button, card, input, label…)
+  components/ui/    # Primitifs d’interface
+  components/icons/ # Icônes personnalisées (WhatsApp…)
+  components/layout/# Header, Footer
+  components/promotions/ # Liste promotions (côté client)
+  lib/              # data.ts (accès données), supabase, auth, demo-data, actions
+  types/            # Types TypeScript partagés
+  test/             # Setup des tests
+tests/
+  e2e/              # Tests Playwright
+public/
+  images/           # Placeholders (à remplacer par des vraies photos)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Données de démonstration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+En l’absence de configuration Supabase, le site fonctionne avec des **données de
+démo** clairement identifiées (`src/lib/demo-data.ts`). Elles ne sont pas des données
+réelles de SYNERGIE SARL et ne doivent pas être publiées comme telles.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Les images sont des **placeholders** à remplacer par de vraies photographies du point
+de vente SYNERGIE.
 
-## Deploy on Vercel
+## Paiements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Désactivés en v1. Aucun simulateur de transaction. Préparés pour la v2
+(MTN Mobile Money, Orange Money, espèces au retrait, carte bancaire si le prestataire
+le permet). Étude Notch Pay / Flutterwave à l’intégration.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentation
+
+- `PROJECT_PLAN.md` — plan de réalisation, routes, données, permissions, risques
+- `ARCHITECTURE.md` — architecture technique, routes, sécurité, dépendances
+- `DATABASE_SCHEMA.md` — schéma PostgreSQL, index, RLS, migrations, stockage
+- `DEPLOYMENT.md` — déploiement GitHub + Vercel, variables d’environnement
+- `ADMIN_GUIDE.md` — guide d’utilisation du back-office
+- `.env.example` — variables d’environnement requises
+
+## Règles absolues
+
+- Aucun numéro de téléphone, prix, disponibilité ou avis inventé.
+- Aucun paiement simulé.
+- Aucun secret committé.
+- Aucun bouton décoratif sans action.
+- Les placeholders sont clairement identifiés.
+
+## Licence
+
+Usage interne SYNERGIE SARL.

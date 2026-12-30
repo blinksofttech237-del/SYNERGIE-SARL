@@ -1,14 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
 @import "tailwindcss";
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #252A28;
+
+  /* Palette SYNERGIE */
+  --color-vert-profond: #145C42;
+  --color-orange: #F29A38;
+  --color-creme: #FFF8ED;
+  --color-anthracite: #252A28;
+  --color-blanc: #FFFFFF;
+
+  --font-sans: var(--font-manrope);
+  --font-body: var(--font-inter);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-vert-profond: var(--color-vert-profond);
+  --color-orange: var(--color-orange);
+  --color-creme: var(--color-creme);
+  --color-anthracite: var(--color-anthracite);
+  --color-blanc: var(--color-blanc);
+
+  --font-sans: var(--font-manrope);
+  --font-body: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,5 +41,29 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .font-titres {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-corps {
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+}
+
+/* Utilitaires de focus pour accessibilité clavier */
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+/* Réduction des animations si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
