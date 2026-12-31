@@ -3,9 +3,9 @@
 Site public et back-office d’administration pour **SYNERGIE SARL**, supermarché
 généraliste et boulangerie intégrée à **Dschang, Ouest du Cameroun**.
 
-> Priorité v1 : attirer les clients vers le point de vente et faciliter les contacts
-> (WhatsApp, téléphone, adresse, horaires). Pas de panier ni de paiement en ligne au
-> lancement.
+> Boutique en ligne : catalogue, recherche, panier, favoris et demande de commande
+> transmise par le client (WhatsApp). Pas de paiement en ligne ni de comptes pour
+> l’instant : voir `docs/INTEGRATIONS.md`.
 
 ## Stack
 

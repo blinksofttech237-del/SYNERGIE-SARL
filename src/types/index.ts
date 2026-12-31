@@ -8,6 +8,8 @@ export interface Category {
   is_active: boolean;
   sort_order: number;
   product_count?: number;
+  parent_id?: string | null;
+  image?: string | null;
 }
 
 export interface Product {
@@ -16,6 +18,8 @@ export interface Product {
   description: string | null;
   price_cents: number | null; // stocké en centimes FCFA, null = prix sur demande
   currency: string;
+  brand?: string | null;
+  compare_at_price_cents?: number | null; // ancien prix si promotion
   unit: string | null;
   category_id: string;
   is_featured: boolean;

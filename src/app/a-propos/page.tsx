@@ -5,7 +5,7 @@ import { MapPin, Clock, Phone } from "lucide-react";
 import { WhatsAppIcon as SynergieWhatsApp } from "@/components/icons/whatsapp-icon";
 
 export const metadata = {
-  title: "À propos — SYNERGIE SARL",
+  title: "À propos",
   description: "Présentation de SYNERGIE SARL, supermarché et boulangerie à Dschang, dans l’Ouest du Cameroun.",
 };
 

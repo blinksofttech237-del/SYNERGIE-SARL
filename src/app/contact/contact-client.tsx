@@ -10,12 +10,9 @@ import { Phone, MapPin, Clock, Mail, Send } from "lucide-react";
 import Link from "next/link";
 import { WhatsAppIcon as SynergieWhatsApp } from "@/components/icons/whatsapp-icon";
 import { cn } from "@/lib/utils";
+import type { BusinessInfo } from "@/lib/business";
 
-export const metadata = {
-  title: "Contact — SYNERGIE SARL",
-};
-
-export default function ContactClient() {
+export default function ContactClient({ info }: { info: BusinessInfo }) {
   const [state, setState] = useState<ContactFormState>({
     status: "idle",
     message: "",
@@ -50,34 +47,19 @@ export default function ContactClient() {
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-8">
             <div className="lg:col-span-4 space-y-6">
-              <ContactInfoCard
-                icon={MapPin}
-                title="Adresse"
-                value="Dschang, Ouest, Cameroun"
-              />
+              <ContactInfoCard icon={MapPin} title="Adresse" value={info.address} />
               <ContactInfoCard
                 icon={Phone}
                 title="Téléphone"
-                value={<span>À configurer dans l’administration</span>}
+                value={info.phone ? <a href={`tel:${info.phone}`} className="underline">{info.phone}</a> : "Bientôt communiqué"}
               />
               <ContactInfoCard
                 icon={SynergieWhatsApp}
                 title="WhatsApp"
-                value={
-                  <a href="#" className="text-orange hover:underline">
-                    À configurer dans l’administration
-                  </a>
-                }
+                value={info.whatsapp ? <a href={`https://wa.me/${info.whatsapp}`} target="_blank" rel="noopener noreferrer" className="underline">Écrire au magasin</a> : "Bientôt communiqué"}
               />
-              <ContactInfoCard
-                icon={Clock}
-                title="Horaires"
-                value="Lun–Sam : 8h – 20h · Dim : sur rendez-vous"
-              />
+              <ContactInfoCard icon={Clock} title="Horaires" value={info.hours} />
               <div className="pt-4">
-                <p className="text-xs text-zinc-500 mb-3">
-                  Les coordonnées sont configurables depuis l’administration.
-                </p>
                 <Button variant="outline" asChild>
                   <Link href="/a-propos">En savoir plus sur SYNERGIE</Link>
                 </Button>
@@ -98,7 +80,11 @@ export default function ContactClient() {
 
               <form
                 id="contact-form"
-                action={handleSubmit}
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void handleSubmit(new FormData(e.currentTarget));
+                }}
+                noValidate
                 className="rounded-xl border border-zinc-200 bg-white p-6 lg:p-8 shadow-sm space-y-5"
               >
                 <h2 className="font-titres text-xl font-bold text-anthracite">
@@ -116,7 +102,7 @@ export default function ContactClient() {
                 )}
                 <div className="grid md:grid-cols-2 gap-4">
                   <FormField
-                    label="Nom complet *"
+                    label="Nom complet"
                     id="name"
                     type="text"
                     placeholder="Ex: Jean Kamdem"
@@ -139,7 +125,7 @@ export default function ContactClient() {
                   errors={state.errors?.phone}
                 />
                 <FormField
-                  label="Message *"
+                  label="Message"
                   id="message"
                   as="textarea"
                   rows={4}

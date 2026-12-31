@@ -19,8 +19,7 @@ export type ContactFormState = {
 
 /**
  * Envoie un message de contact.
- * Sans Supabase configuré, le message est stocké en mémoire (démo) et un
- * avertissement est retourné. À connecter à Supabase / email en production.
+ * Sans Supabase configuré, aucun envoi : l'utilisateur en est informé. À connecter à Supabase / email en production.
  */
 export async function submitContactMessage(
   _prevState: ContactFormState,
@@ -51,26 +50,11 @@ export async function submitContactMessage(
     };
   }
 
-  const { name, email, phone, message } = parsed.data;
-
-  // TODO: enregistrer dans Supabase (table contact_messages) et/ou envoyer email
-  // when configured. Pour le démo, on stocke en mémoire côté serveur.
-  try {
-    // eslint-disable-next-line no-console
-    console.log("[CONTACT MESSAGE DEMO]", {
-      name,
-      email,
-      phone,
-      message,
-      receivedAt: new Date().toISOString(),
-    });
-  } catch {
-    // ignore
-  }
-
+  // TODO : enregistrer dans Supabase (table contact_messages) et/ou envoyer un email.
+  // Tant que ce n'est pas fait, ne pas annoncer un envoi qui n'a pas lieu.
   return {
-    status: "success",
+    status: "error",
     message:
-      "Votre message a été envoyé. Nous vous répondrons dès que possible.",
+      "Votre message n’a pas été envoyé : la messagerie en ligne n’est pas encore activée. Contactez le magasin par téléphone, WhatsApp ou sur place.",
   };
 }

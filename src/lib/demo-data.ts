@@ -17,17 +17,17 @@ import type {
 export const DEMO_MODE = true;
 
 export const DEMO_CATEGORIES: Category[] = [
-  { id: "cat-1", name: "Alimentation", slug: "alimentation", type: "supermarche", is_active: true, sort_order: 1 },
+  { id: "cat-3", name: "Épicerie", slug: "epicerie", type: "supermarche", is_active: true, sort_order: 1 },
   { id: "cat-2", name: "Boissons", slug: "boissons", type: "supermarche", is_active: true, sort_order: 2 },
-  { id: "cat-3", name: "Épicerie", slug: "epicerie", type: "supermarche", is_active: true, sort_order: 3 },
-  { id: "cat-4", name: "Produits laitiers", slug: "produits-laitiers", type: "supermarche", is_active: true, sort_order: 4 },
-  { id: "cat-5", name: "Produits frais", slug: "produits-frais", type: "supermarche", is_active: true, sort_order: 5 },
-  { id: "cat-6", name: "Hygiène et beauté", slug: "hygiene-beaute", type: "supermarche", is_active: true, sort_order: 6 },
-  { id: "cat-7", name: "Entretien ménager", slug: "entretien-menager", type: "supermarche", is_active: true, sort_order: 7 },
-  { id: "cat-8", name: "Pains", slug: "pains", type: "boulangerie", is_active: true, sort_order: 8 },
-  { id: "cat-9", name: "Viennoiseries", slug: "viennoiseries", type: "boulangerie", is_active: true, sort_order: 9 },
-  { id: "cat-10", name: "Pâtisseries", slug: "patisseries", type: "boulangerie", is_active: true, sort_order: 10 },
-  { id: "cat-11", name: "Autres produits", slug: "autres-produits", type: "supermarche", is_active: true, sort_order: 11 },
+  { id: "cat-5", name: "Produits frais", slug: "produits-frais", type: "supermarche", is_active: true, sort_order: 3 },
+  { id: "cat-4", name: "Produits laitiers", slug: "produits-laitiers", type: "supermarche", is_active: true, sort_order: 4, parent_id: "cat-5" },
+  { id: "cat-6", name: "Hygiène", slug: "hygiene", type: "supermarche", is_active: true, sort_order: 5 },
+  { id: "cat-12", name: "Beauté et cosmétiques", slug: "beaute-cosmetiques", type: "supermarche", is_active: true, sort_order: 6 },
+  { id: "cat-7", name: "Entretien", slug: "entretien", type: "supermarche", is_active: true, sort_order: 7 },
+  { id: "cat-13", name: "Maison", slug: "maison", type: "supermarche", is_active: true, sort_order: 8 },
+  { id: "cat-8", name: "Pains", slug: "pains", type: "boulangerie", is_active: true, sort_order: 9 },
+  { id: "cat-9", name: "Viennoiseries", slug: "viennoiseries", type: "boulangerie", is_active: true, sort_order: 10 },
+  { id: "cat-10", name: "Pâtisseries", slug: "patisseries", type: "boulangerie", is_active: true, sort_order: 11 },
 ];
 
 export const DEMO_PRODUCTS: Product[] = [
@@ -38,7 +38,7 @@ export const DEMO_PRODUCTS: Product[] = [
     price_cents: 450000,
     currency: "XAF",
     unit: "sac de 5 kg",
-    category_id: "cat-1",
+    category_id: "cat-3",
     is_featured: true,
     is_available: true,
     updated_at: new Date().toISOString(),
@@ -130,7 +130,7 @@ export const DEMO_PROMOTIONS: Promotion[] = [
 export const DEMO_BUSINESS_SETTINGS: BusinessSetting[] = [
   { key: "phone", value: "" },
   { key: "whatsapp", value: "" },
-  { key: "email", value: "contact@synergie.cm" },
+  { key: "email", value: "" },
   { key: "address", value: "Dschang, Ouest, Cameroun" },
   { key: "name", value: "SYNERGIE SARL" },
   { key: "tagline", value: "Tout ce dont vous avez besoin, au même endroit." },

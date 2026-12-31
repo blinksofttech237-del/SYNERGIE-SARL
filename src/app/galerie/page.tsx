@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Galerie — SYNERGIE SARL",
+  title: "Galerie",
   description: "Galerie de photos de SYNERGIE, supermarché et boulangerie à Dschang.",
 };
 

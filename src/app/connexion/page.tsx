@@ -28,7 +28,8 @@ export default function ConnexionPage() {
     try {
       // Mode démo : définit la session démo via API route.
       // À remplacer par supabase.auth.signInWithPassword en production.
-      await fetch("/api/auth/demo-login", { method: "POST" });
+      const res = await fetch("/api/auth/demo-login", { method: "POST" });
+      if (!res.ok) return setError("La connexion de démonstration est désactivée.");
       router.push("/admin");
     } catch {
       setError("Impossible de se connecter.");

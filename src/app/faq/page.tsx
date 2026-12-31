@@ -2,7 +2,7 @@ import { getFAQs } from "@/lib/data";
 import { FAQClient } from "@/app/faq/faq-client";
 
 export const metadata = {
-  title: "FAQ — SYNERGIE SARL",
+  title: "FAQ",
   description: "Questions fréquentes sur SYNERGIE, supermarché et boulangerie à Dschang.",
 };
 

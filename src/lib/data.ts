@@ -19,6 +19,7 @@ import type {
 } from "@/types";
 
 export { DEMO_MODE };
+export { formatPriceXAF } from "@/lib/format";
 
 /**
  * Détermine si Supabase est configuré.
@@ -47,7 +48,7 @@ export async function getCategories({
   // TODO: requête Supabase quand configuré
   // const supabase = createServerClient();
   // const { data } = await supabase.from("categories").select("*").order("sort_order");
-  return DEMO_CATEGORIES;
+  return type ? DEMO_CATEGORIES.filter((c) => c.type === type) : DEMO_CATEGORIES;
 }
 
 export async function getProducts({
@@ -63,20 +64,19 @@ export async function getProducts({
   search?: string;
   limit?: number;
 } = {}): Promise<Product[]> {
-  if (!isSupabaseConfigured()) {
-    let list = DEMO_PRODUCTS;
-    if (category) list = list.filter((p) => p.category_id === category);
-    if (featured !== undefined) list = list.filter((p) => p.is_featured === featured);
-    if (available !== undefined) list = list.filter((p) => p.is_available === available);
-    if (search) {
-      const q = search.toLowerCase();
-      list = list.filter(
-        (p) => p.name.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q),
-      );
-    }
-    return list.slice(0, limit);
+  // TODO : requête Supabase. En attendant, les filtres s'appliquent aux données de démo,
+  // que Supabase soit configuré ou non.
+  let list = DEMO_PRODUCTS;
+  if (category) list = list.filter((p) => p.category_id === category);
+  if (featured !== undefined) list = list.filter((p) => p.is_featured === featured);
+  if (available !== undefined) list = list.filter((p) => p.is_available === available);
+  if (search) {
+    const q = search.toLowerCase();
+    list = list.filter(
+      (p) => p.name.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q),
+    );
   }
-  return DEMO_PRODUCTS.slice(0, limit);
+  return list.slice(0, limit);
 }
 
 export async function getProduct(id: string): Promise<Product | null> {
@@ -132,15 +132,6 @@ export async function getFAQs(): Promise<FAQ[]> {
 /* ─────────────────────────────────────────────
    Helpers
    ───────────────────────────────────────────── */
-
-export function formatPriceXAF(cents: number | null): string {
-  if (cents === null || cents === undefined) return "Prix sur demande";
-  const value = (cents / 100).toLocaleString("fr-FR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  });
-  return `${value} FCFA`;
-}
 
 export function imageUrl(path: string | null | undefined): string | null {
   if (!path) return null;

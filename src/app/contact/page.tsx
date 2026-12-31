@@ -1,10 +1,11 @@
 import ContactClient from "@/app/contact/contact-client";
+import { getBusinessInfo } from "@/lib/business";
 
 export const metadata = {
-  title: "Contact — SYNERGIE SARL",
+  title: "Contact",
   description: "Contactez SYNERGIE, supermarché et boulangerie à Dschang : téléphone, WhatsApp, adresse, horaires.",
 };
 
-export default function ContactPage() {
-  return <ContactClient />;
+export default async function ContactPage() {
+  return <ContactClient info={await getBusinessInfo()} />;
 }

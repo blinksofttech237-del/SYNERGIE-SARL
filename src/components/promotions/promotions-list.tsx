@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo } from "react";
+import { useHydrated } from "@/lib/store";
 import { Tag } from "lucide-react";
-import Link from "next/link";
-import { formatPriceXAF } from "@/lib/data";
+import { formatPriceXAF } from "@/lib/format";
 import type { Promotion } from "@/types";
 
 interface PromotionsListProps {
@@ -12,14 +12,11 @@ interface PromotionsListProps {
 }
 
 export function PromotionsList({ promotions, activeOnly = true }: PromotionsListProps) {
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    setNow(new Date());
-  }, []);
+  const hydrated = useHydrated();
 
   const filtered = useMemo(() => {
-    if (!now) return promotions;
+    if (!hydrated) return promotions;
+    const now = new Date();
     if (!activeOnly) return promotions;
     return promotions.filter(
       (p) =>
@@ -27,7 +24,7 @@ export function PromotionsList({ promotions, activeOnly = true }: PromotionsList
         new Date(p.start_date) <= now &&
         new Date(p.end_date) >= now,
     );
-  }, [promotions, activeOnly, now]);
+  }, [promotions, activeOnly, hydrated]);
 
   if (filtered.length === 0) {
     return (
@@ -51,11 +48,11 @@ function PromoCard({ promo }: { promo: Promotion }) {
     <div className="rounded-xl border border-orange/20 bg-orange/5 p-4">
       <div className="flex items-center gap-2 mb-2">
         <Tag className="h-4 w-4 text-orange" />
-        <span className="text-xs font-semibold text-orange/90 uppercase">
+        <span className="text-xs font-semibold text-anthracite uppercase">
           Promotion
         </span>
       </div>
-      <h3 className="font-titres font-bold text-base text-orange/90 mb-1">
+      <h3 className="font-titres font-bold text-base text-anthracite mb-1">
         {promo.title}
       </h3>
       <p className="text-xs text-zinc-700 mb-3 line-clamp-2">

@@ -3,42 +3,38 @@ import { test, expect } from "@playwright/test";
 test("page d'accueil affiche le message de départ et les CTA", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/SYNERGIE SARL/);
-  await expect(page.getByText("Tout ce dont vous avez besoin")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Tout ce dont vous avez besoin");
   await expect(page.getByRole("link", { name: /Découvrir nos produits/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Découvrir la boulangerie/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Voir les promotions/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Voir les promotions" }).first()).toBeVisible();
 });
 
-test("navigation mène aux pages réelles", async ({ page }) => {
+test("la recherche mène aux résultats", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Supermarché/ }).click();
-  await expect(page).toHaveURL(/.*\/supermarche/);
-  await expect(page.getByText("Supermarché", { exact: true })).toBeVisible();
-
-  await page.getByRole("link", { name: /Boulangerie/ }).click();
-  await expect(page).toHaveURL(/.*\/boulangerie/);
-
-  await page.getByRole("link", { name: /Promotions/ }).click();
-  await expect(page).toHaveURL(/.*\/promotions/);
-
-  await page.getByRole("link", { name: /Contact/ }).click();
-  await expect(page).toHaveURL(/.*\/contact/);
+  const search = page.getByRole("combobox").filter({ visible: true });
+  await search.fill("huile");
+  await search.press("Enter");
+  await expect(page).toHaveURL(/q=huile/);
+  await expect(page.getByRole("heading", { name: "Huile végétale 2 L" })).toBeVisible();
 });
 
-test("bouton WhatsApp visible et lien correct", async ({ page }) => {
+test("parcours d'achat : panier puis demande de commande", async ({ page }) => {
+  await page.goto("/supermarche/prod-1");
+  await page.getByRole("button", { name: "Ajouter au panier : Riz parfumé 5 kg" }).click();
+  await page.goto("/commande");
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await expect(page.getByText("Indiquez votre nom.")).toBeVisible();
+  await page.getByLabel("Nom complet").fill("Client Test");
+  await page.getByLabel("Téléphone (+237)").fill("670000000");
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByRole("button", { name: "Valider ma demande" }).click();
+  await expect(page).toHaveURL(/confirmation\?ref=SY-/);
+});
+
+test("aucun lien WhatsApp vide", async ({ page }) => {
   await page.goto("/");
-  // Le bouton WhatsApp fixe est absent si aucun numéro n'est configuré (démo)
-  // On vérifie juste qu'aucun bouton décoratif vide n'apparaît
-  const whatsapp = page.locator("a[href^='https://wa.me/']");
-  await expect(whatsapp.first()).not.toHaveAttribute("href", "#");
-});
-
-test("fiche produit affiche prix et bouton WhatsApp", async ({ page }) => {
-  await page.goto("/supermarche");
-  const premierProduit = page.locator("a[href^='/supermarche/']").first();
-  await premierProduit.click();
-  await expect(page).toHaveURL(/\/supermarche\/[^/]+$/);
-  await expect(page.getByText("FCFA")).toBeVisible();
+  await expect(page.locator("a[href='https://wa.me/']")).toHaveCount(0);
 });
 
 test("formulaire contact valide les champs obligatoires", async ({ page }) => {

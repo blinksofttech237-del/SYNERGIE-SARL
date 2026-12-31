@@ -1,64 +1,51 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
-
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #252A28;
-
-  /* Palette SYNERGIE */
-  --color-vert-profond: #145C42;
-  --color-orange: #F29A38;
-  --color-creme: #FFF8ED;
-  --color-anthracite: #252A28;
-  --color-blanc: #FFFFFF;
-
-  --font-sans: var(--font-manrope);
-  --font-body: var(--font-inter);
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-vert-profond: var(--color-vert-profond);
-  --color-orange: var(--color-orange);
-  --color-creme: var(--color-creme);
-  --color-anthracite: var(--color-anthracite);
-  --color-blanc: var(--color-blanc);
+  --color-background: #ffffff;
+  --color-foreground: #1f2421;
+  --color-vert-profond: #145c42;
+  --color-vert-fonce: #0e4431;
+  --color-vert-clair: #e8f3ed;
+  --color-orange: #f29a38;
+  --color-creme: #fff8ed;
+  --color-gris: #f5f6f4;
+  --color-anthracite: #1f2421;
 
-  --font-sans: var(--font-manrope);
-  --font-body: var(--font-inter);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter);
+  --font-titres: var(--font-manrope);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6, .font-titres {
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+h1, h2, h3, h4, .font-titres {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
-.font-corps {
-  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
-}
-
-/* Utilitaires de focus pour accessibilité clavier */
 :focus-visible {
   outline: 2px solid var(--color-orange);
   outline-offset: 2px;
 }
 
-/* Réduction des animations si l'utilisateur le demande */
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 lg:px-8; }
+  .btn-primary { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-vert-profond px-6 text-sm font-semibold text-white transition hover:bg-vert-fonce active:scale-95 disabled:opacity-50; }
+  .btn-secondary { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white px-6 text-sm font-semibold text-anthracite transition hover:border-vert-profond hover:text-vert-profond; }
+  .field { @apply h-11 w-full rounded-xl border border-zinc-300 bg-white px-3 text-base sm:text-sm; }
+  .field[aria-invalid="true"] { @apply border-red-600; }
+  .card { @apply rounded-2xl border border-zinc-200 bg-white p-5; }
+}
+
+.toast { animation: rise 0.25s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.scrollbar-hide { scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

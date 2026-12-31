@@ -8,6 +8,7 @@ const DEMO_SESSION_COOKIE = "synergie_demo_session";
  * À remplacer par supabase.auth.signInWithPassword en production.
  */
 export async function loginDemo() {
+  if (process.env.NODE_ENV === "production" && process.env.ENABLE_DEMO_ADMIN !== "true") return;
   const cookieStore = await cookies();
   cookieStore.set(DEMO_SESSION_COOKIE, "demo-admin", {
     path: "/",
@@ -47,7 +48,8 @@ export async function getSession(): Promise<{ user: Profile | null; role: string
   const cookieStore = await cookies();
   const token = cookieStore.get(DEMO_SESSION_COOKIE)?.value;
 
-  if (token === "demo-admin") {
+  const demoAllowed = process.env.NODE_ENV !== "production" || process.env.ENABLE_DEMO_ADMIN === "true";
+  if (demoAllowed && token === "demo-admin") {
     return { user: DEMO_USER, role: "ADMIN" };
   }
 

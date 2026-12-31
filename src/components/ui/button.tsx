@@ -19,7 +19,7 @@ const buttonVariants = cva(
           "bg-anthracite text-white hover:bg-anthracite/90",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-underline-offset-4 hover:underline text-vert-profond",
-        orange: "bg-orange text-white hover:bg-orange/90",
+        orange: "bg-orange text-anthracite hover:bg-orange/90",
         cream: "bg-creme text-anthracite hover:bg-creme/90",
       },
       size: {
