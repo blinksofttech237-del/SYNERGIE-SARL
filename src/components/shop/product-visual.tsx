@@ -34,7 +34,7 @@ export function ProductVisual({ product, slug, className, sizes = "(max-width: 6
   return (
     <div className={cn("relative flex items-center justify-center overflow-hidden bg-vert-clair", className)}>
       {image ? (
-        <Image src={image.storage_path} alt={image.alt_text || product.name} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={image.storage_path} alt={image.alt_text || product.name} fill sizes={sizes} priority={priority} className={image.storage_path.startsWith("/images/packs/") ? "bg-white object-contain p-2" : "object-cover"} />
       ) : (
         <div className="flex flex-col items-center gap-2 text-vert-profond/70">
           <CategoryIcon slug={slug} className="h-1/3 min-h-8 w-auto max-h-24" />

@@ -16,6 +16,7 @@ const LEGAL = [
   { href: "/conditions", label: "Conditions générales" },
   { href: "/confidentialite", label: "Politique de confidentialité" },
   { href: "/livraison", label: "Politique de livraison" },
+  { href: "/credits", label: "Crédits photos" },
 ];
 
 export function Footer({ info, categories }: { info: BusinessInfo; categories: Category[] }) {

@@ -4,6 +4,10 @@ La boutique fonctionne sans serveur de commandes : panier, favoris, profil et hi
 stockés dans le navigateur (`src/lib/store.ts`). Aucun paiement ni envoi n'est simulé.
 
 ## Base de données et comptes (Supabase)
+- Schéma : `supabase/migrations/20261231000000_schema_initial.sql` (il complète `DATABASE_SCHEMA.md` et fait foi).
+- Fonction `create_order` : prête, réservée à la clé de service ; l'API ci-dessous devra l'appeler.
+- Premier administrateur : créer le compte dans Authentication, puis dans l'éditeur SQL
+  `update public.profiles set role = 'ADMIN' where email = '…';`
 - Brancher `src/lib/data.ts` (voir `DATABASE_SCHEMA.md`), ajouter `brand` et `compare_at_price_cents` aux produits, `parent_id` et `image` aux catégories.
 - Auth clients (téléphone +237 par OTP) : inscription, connexion, profil, historique synchronisé.
 
